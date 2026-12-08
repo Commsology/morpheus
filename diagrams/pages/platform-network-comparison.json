@@ -1,0 +1,140 @@
+{
+ "title": "Default VM network on four platforms",
+ "frames": [
+  {
+   "id": "a",
+   "type": "generic",
+   "label": "vSphere",
+   "fit": true
+  },
+  {
+   "id": "b",
+   "type": "generic",
+   "label": "NSX-T",
+   "fit": true
+  },
+  {
+   "id": "c",
+   "type": "generic",
+   "label": "OpenShift Virtualization",
+   "fit": true
+  },
+  {
+   "id": "d",
+   "type": "generic",
+   "label": "VME on VPC",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "a1",
+   "icon": "VMwareVM",
+   "label": "Virtual machine",
+   "x": 60,
+   "y": 150,
+   "in": "a",
+   "label_side": "right"
+  },
+  {
+   "id": "a2",
+   "icon": "VMwareVSwitch",
+   "label": "1  VM Network port group\non vSwitch0",
+   "x": 60,
+   "y": 350,
+   "in": "a",
+   "new": true
+  },
+  {
+   "id": "b1",
+   "icon": "VMwareVM",
+   "label": "Virtual machine",
+   "x": 320,
+   "y": 150,
+   "in": "b",
+   "label_side": "right"
+  },
+  {
+   "id": "b2",
+   "icon": "VMwareNSX",
+   "label": "2  VLAN-backed or\noverlay segment",
+   "x": 320,
+   "y": 350,
+   "in": "b",
+   "new": true
+  },
+  {
+   "id": "c1",
+   "icon": "KubeVirtVM",
+   "label": "Virtual machine",
+   "x": 580,
+   "y": 150,
+   "in": "c",
+   "label_side": "right"
+  },
+  {
+   "id": "c2",
+   "icon": "OpenShiftCluster",
+   "label": "3  Pod network, or\nUDN Layer2 primary",
+   "x": 580,
+   "y": 350,
+   "in": "c",
+   "new": true
+  },
+  {
+   "id": "d1",
+   "icon": "VirtualServer",
+   "label": "Virtual machine",
+   "x": 840,
+   "y": 150,
+   "in": "d",
+   "label_side": "right"
+  },
+  {
+   "id": "d2",
+   "icon": "NetworkInterface",
+   "label": "4  VME Network\n(default group)",
+   "x": 840,
+   "y": 350,
+   "in": "d",
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "a1",
+   "to": "a2",
+   "label": "attaches to",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "b1",
+   "to": "b2",
+   "label": "attaches to",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "c1",
+   "to": "c2",
+   "label": "attaches to",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "d1",
+   "to": "d2",
+   "label": "attaches to",
+   "exit": "bottom",
+   "entry": "top"
+  }
+ ],
+ "legend": [
+  "Bold: the construct each platform attaches a VM to",
+  "1  vSphere",
+  "2  NSX-T",
+  "3  OpenShift Virtualization",
+  "4  VME / HVM"
+ ]
+}

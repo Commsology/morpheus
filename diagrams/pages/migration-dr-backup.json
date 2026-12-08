@@ -1,0 +1,125 @@
+{
+ "title": "Migration, backup and recovery paths for VME",
+ "frames": [
+  {
+   "id": "src",
+   "type": "generic",
+   "label": "VMware environment",
+   "fit": true
+  },
+  {
+   "id": "vme",
+   "type": "vpc",
+   "label": "VME on IBM Cloud VPC bare metal",
+   "fit": true
+  },
+  {
+   "id": "tgt",
+   "type": "generic",
+   "label": "Backup and recovery targets",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "vc",
+   "icon": "VMwareVCenter",
+   "label": "1  vCenter and VMs",
+   "x": 60,
+   "y": 150,
+   "in": "src",
+   "new": true
+  },
+  {
+   "id": "mp",
+   "icon": "ClusterManagement",
+   "label": "2  VME Manager\nMigration Plan",
+   "x": 320,
+   "y": 150,
+   "in": "vme",
+   "new": true
+  },
+  {
+   "id": "hvm",
+   "icon": "BareMetal",
+   "label": "3  HVM hosts\nand NFS datastore",
+   "x": 560,
+   "y": 150,
+   "in": "vme",
+   "new": true,
+   "label_side": "top"
+  },
+  {
+   "id": "veeam",
+   "icon": "VeeamServer",
+   "label": "4  Veeam server\nwith VME plug-in",
+   "x": 840,
+   "y": 150,
+   "in": "tgt",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "repo",
+   "icon": "VeeamObjectStorage",
+   "label": "Backup repository\n(IBM COS, object lock)",
+   "x": 840,
+   "y": 350,
+   "in": "tgt"
+  },
+  {
+   "id": "zerto",
+   "icon": "Backup",
+   "label": "5  Zerto ZVM and VRA\nat a second site",
+   "x": 840,
+   "y": 550,
+   "in": "tgt",
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "vc",
+   "to": "mp",
+   "label": "VMDK to qcow2",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "mp",
+   "to": "hvm",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "hvm",
+   "to": "veeam",
+   "label": "backup",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "veeam",
+   "to": "repo",
+   "label": "",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "hvm",
+   "to": "zerto",
+   "label": "replication",
+   "exit": "bottom",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: the three paths in this document",
+  "1  Source VMs (needs license feature migrations)",
+  "2  Built-in migration",
+  "3  Target hosts",
+  "4  Backup",
+  "5  Disaster recovery"
+ ]
+}

@@ -1,0 +1,156 @@
+{
+ "title": "Backup data flow: Veeam Backup and Replication with the VME plug-in",
+ "frames": [
+  {
+   "id": "vme",
+   "type": "vpc",
+   "label": "VME HVM cluster",
+   "fit": true,
+   "muted": true
+  },
+  {
+   "id": "vb",
+   "type": "generic",
+   "label": "Veeam",
+   "fit": true
+  },
+  {
+   "id": "tg",
+   "type": "generic",
+   "label": "Backup targets",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "api",
+   "icon": "ClusterManagement",
+   "label": "VME Manager\n(API surface)",
+   "x": 60,
+   "y": 150,
+   "in": "vme"
+  },
+  {
+   "id": "hosts",
+   "icon": "BareMetal",
+   "label": "vme-bm-01 and vme-bm-02:\nrunning VMs, QEMU guest\nagent for app-consistent quiesce",
+   "x": 60,
+   "y": 330,
+   "in": "vme"
+  },
+  {
+   "id": "cbt",
+   "icon": "Snapshot",
+   "label": "CBT: incremental\nchange tracking",
+   "x": 60,
+   "y": 540,
+   "in": "vme"
+  },
+  {
+   "id": "vbr",
+   "icon": "VeeamServer",
+   "label": "1  Veeam Backup and\nReplication server with\nPlug-in for HPE VME (v13)",
+   "x": 380,
+   "y": 150,
+   "in": "vb",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "job",
+   "icon": "VeeamIncrementalBackup",
+   "label": "2  Backup job: scope,\nschedule, retention;\nimage-level, agentless",
+   "x": 380,
+   "y": 330,
+   "in": "vb",
+   "new": true
+  },
+  {
+   "id": "rcv",
+   "icon": "VeeamMountServer",
+   "label": "Cross-hypervisor Instant\nVM Recovery: VME to vSphere,\nHyper-V or AHV",
+   "x": 740,
+   "y": 150,
+   "in": "tg",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "repo",
+   "icon": "VeeamObjectStorage",
+   "label": "3  Repository: IBM Cloud\nObject Storage (S3-compatible),\nobject lock immutability",
+   "x": 740,
+   "y": 330,
+   "in": "tg",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "copy",
+   "icon": "VeeamFullBackup",
+   "label": "4  Backup Copy Job\n(3-2-1 secondary,\noptional)",
+   "x": 740,
+   "y": 540,
+   "in": "tg",
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "api",
+   "to": "vbr",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "hosts",
+   "to": "job",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "cbt",
+   "to": "job",
+   "label": "changed blocks",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "vbr",
+   "to": "job",
+   "label": "runs",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "job",
+   "to": "repo",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "repo",
+   "to": "copy",
+   "label": "",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "repo",
+   "to": "rcv",
+   "label": "recovers from",
+   "exit": "top",
+   "entry": "bottom"
+  }
+ ],
+ "legend": [
+  "Bold: Veeam resources",
+  "Grey: the existing VME cluster",
+  "Transport: network mode only",
+  "(no Direct SAN, Direct NFS or Hot-Add)",
+  "No CDP and no SureBackup at initial release"
+ ]
+}

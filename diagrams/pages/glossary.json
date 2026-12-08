@@ -1,0 +1,104 @@
+{
+ "title": "How Morpheus objects nest in this build",
+ "frames": [
+  {
+   "id": "grp",
+   "type": "generic",
+   "label": "1  Group vme-lab",
+   "fit": true
+  },
+  {
+   "id": "cl",
+   "type": "generic",
+   "label": "2  Cloud vme-hvm-cloud",
+   "fit": true,
+   "in": "grp"
+  },
+  {
+   "id": "cs",
+   "type": "generic",
+   "label": "3  Cluster vme-cluster",
+   "fit": true,
+   "in": "cl"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "h1",
+   "icon": "BareMetal",
+   "label": "4  Host\nvme-bm-01",
+   "x": 60,
+   "y": 170,
+   "in": "cs",
+   "new": true
+  },
+  {
+   "id": "h2",
+   "icon": "BareMetal",
+   "label": "4  Host\nvme-bm-02",
+   "x": 60,
+   "y": 370,
+   "in": "cs",
+   "new": true
+  },
+  {
+   "id": "ds",
+   "icon": "FileStorage",
+   "label": "5  Datastore\nvme-datastore (NFS)",
+   "x": 340,
+   "y": 270,
+   "in": "cs",
+   "new": true
+  },
+  {
+   "id": "pool",
+   "icon": "Group",
+   "label": "Compute zone pool\nvme-cluster (created\nwith the cluster)",
+   "x": 600,
+   "y": 270,
+   "in": "cs",
+   "label_side": "right"
+  },
+  {
+   "id": "net",
+   "icon": "NetworkInterface",
+   "label": "6  Networks\nnet-prod, net-dev, net-dmz",
+   "x": 600,
+   "y": 520,
+   "in": "cl",
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "h1",
+   "to": "ds",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "h2",
+   "to": "ds",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "net",
+   "to": "pool",
+   "label": "reference",
+   "exit": "top",
+   "entry": "bottom"
+  }
+ ],
+ "legend": [
+  "Bold: Morpheus objects named in this glossary",
+  "1  Group: scope that gates which Clouds a user sees",
+  "2  Cloud: the integration with the hypervisor",
+  "3  Cluster: the set of hosts",
+  "4  Hosts: the bare metal servers",
+  "5  Datastore shared by both hosts",
+  "6  Networks reference the zone pool"
+ ]
+}

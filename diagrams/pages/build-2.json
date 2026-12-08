@@ -1,0 +1,152 @@
+{
+ "title": "Part 2: the observability, hosts and storage the build creates",
+ "frames": [
+  {
+   "id": "cloud",
+   "type": "cloud",
+   "label": "IBM Cloud services in eu-de",
+   "fit": true
+  },
+  {
+   "id": "vpc",
+   "type": "vpc",
+   "label": "VPC vme-vpc",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "log",
+   "icon": "Logging",
+   "label": "1  IBM Cloud Logs and\nActivity Tracker (step 9)",
+   "x": 60,
+   "y": 150,
+   "in": "cloud",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "mon",
+   "icon": "Monitoring",
+   "label": "2  IBM Cloud Monitoring\n(step 10)",
+   "x": 300,
+   "y": 150,
+   "in": "cloud",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "cos",
+   "icon": "ObjectStorage",
+   "label": "6  COS buckets\n(step 12)",
+   "x": 540,
+   "y": 150,
+   "in": "cloud",
+   "new": true
+  },
+  {
+   "id": "kp",
+   "icon": "KeyProtect",
+   "label": "5  Key Protect root key\n(step 11)",
+   "x": 780,
+   "y": 150,
+   "in": "cloud",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "acc",
+   "icon": "FloatingIP",
+   "label": "4  Operator access\n(step 16)",
+   "x": 60,
+   "y": 420,
+   "in": "vpc",
+   "new": true
+  },
+  {
+   "id": "bm",
+   "icon": "BareMetal",
+   "label": "3  Two bare metal hosts\nfive interfaces each (step 14)",
+   "x": 300,
+   "y": 420,
+   "in": "vpc",
+   "new": true
+  },
+  {
+   "id": "os",
+   "icon": "Code",
+   "label": "8  Host OS: netplan, OVS,\nNFS mount, agents (steps 17 to 20)",
+   "x": 540,
+   "y": 420,
+   "in": "vpc",
+   "new": true
+  },
+  {
+   "id": "nfs",
+   "icon": "FileStorage",
+   "label": "7  NFS share\n(step 13)",
+   "x": 780,
+   "y": 420,
+   "in": "vpc",
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "bm",
+   "to": "mon",
+   "label": "metrics",
+   "exit": "top",
+   "entry": "bottom"
+  },
+  {
+   "from": "bm",
+   "to": "log",
+   "label": "logs",
+   "exit": "top",
+   "entry": "bottom"
+  },
+  {
+   "from": "kp",
+   "to": "nfs",
+   "label": "root key",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "kp",
+   "to": "cos",
+   "label": "keys",
+   "exit": "left",
+   "entry": "right"
+  },
+  {
+   "from": "acc",
+   "to": "bm",
+   "label": "operator SSH",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "bm",
+   "to": "os",
+   "label": "set up",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "os",
+   "to": "nfs",
+   "label": "mounts",
+   "exit": "right",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: created in part 2",
+  "1-2  IBM Cloud Logs and Monitoring",
+  "3-4  Hosts and operator access",
+  "5-7  Encryption keys, buckets, shared storage",
+  "8  Host setup"
+ ]
+}

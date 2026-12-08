@@ -1,0 +1,172 @@
+{
+ "title": "What keeps a VME cluster healthy",
+ "frames": [
+  {
+   "id": "vpc",
+   "type": "vpc",
+   "label": "VPC vme-vpc",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "op",
+   "icon": "User",
+   "label": "1  Operator",
+   "x": 90,
+   "y": 430,
+   "new": true
+  },
+  {
+   "id": "hosts",
+   "icon": "BareMetal",
+   "label": "2  HVM hosts\nmonthly patching",
+   "x": 380,
+   "y": 300,
+   "new": true,
+   "in": "vpc"
+  },
+  {
+   "id": "mgr",
+   "icon": "VirtualServer",
+   "label": "3  VME Manager\nmonthly config export",
+   "x": 380,
+   "y": 640,
+   "new": true,
+   "in": "vpc"
+  },
+  {
+   "id": "scc",
+   "icon": "SecurityServices",
+   "label": "4  SCC scan (daily)",
+   "x": 800,
+   "y": 250,
+   "new": true
+  },
+  {
+   "id": "mon",
+   "icon": "Monitoring",
+   "label": "5  Monitoring and Logs\n(daily ingestion)",
+   "x": 800,
+   "y": 380,
+   "new": true
+  },
+  {
+   "id": "kp",
+   "icon": "KeyProtect",
+   "label": "6  Key Protect root key\n90-day rotation",
+   "x": 800,
+   "y": 510,
+   "new": true
+  },
+  {
+   "id": "cos",
+   "icon": "ObjectStorage",
+   "label": "7  COS bucket\nManager backups",
+   "x": 1040,
+   "y": 640,
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "op",
+   "to": "hosts",
+   "exit": "right",
+   "entry": "left",
+   "waypoints": [
+    [
+     250,
+     454
+    ],
+    [
+     250,
+     324
+    ]
+   ]
+  },
+  {
+   "from": "op",
+   "to": "mgr",
+   "exit": "right",
+   "entry": "left",
+   "waypoints": [
+    [
+     250,
+     454
+    ],
+    [
+     250,
+     664
+    ]
+   ]
+  },
+  {
+   "from": "mgr",
+   "to": "cos",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "scc",
+   "to": "hosts",
+   "arrow": "none",
+   "exit": "left",
+   "entry": "right",
+   "waypoints": [
+    [
+     700,
+     274
+    ],
+    [
+     700,
+     324
+    ]
+   ]
+  },
+  {
+   "from": "mon",
+   "to": "hosts",
+   "arrow": "none",
+   "exit": "left",
+   "entry": "right",
+   "waypoints": [
+    [
+     700,
+     404
+    ],
+    [
+     700,
+     324
+    ]
+   ]
+  },
+  {
+   "from": "kp",
+   "to": "hosts",
+   "arrow": "none",
+   "exit": "left",
+   "entry": "right",
+   "waypoints": [
+    [
+     700,
+     534
+    ],
+    [
+     700,
+     324
+    ]
+   ]
+  }
+ ],
+ "legend": [
+  "Bold: recurring activities in the runbook",
+  "1  Operator",
+  "2  Ubuntu host patch window",
+  "3  Manager configuration export",
+  "4  Compliance scan",
+  "5  Ingestion",
+  "6  Rotation",
+  "7  Backup target"
+ ]
+}

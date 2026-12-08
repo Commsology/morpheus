@@ -1,0 +1,218 @@
+{
+ "title": "What the build guide creates, in order",
+ "frames": [
+  {
+   "id": "p1",
+   "type": "region",
+   "label": "Network  (1-5)",
+   "fit": true
+  },
+  {
+   "id": "p2",
+   "type": "region",
+   "label": "DNS, observability, hosts and storage  (6-9)",
+   "fit": true
+  },
+  {
+   "id": "p3",
+   "type": "region",
+   "label": "Encryption, VME and tests  (10-12)",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "vpc",
+   "icon": "ibm2/vpc/VirtualPrivateCloud",
+   "label": "1  VPC vme-vpc",
+   "x": 60,
+   "y": 150,
+   "in": "p1",
+   "new": true
+  },
+  {
+   "id": "sn",
+   "icon": "NetworkInterface",
+   "label": "2  Five subnets",
+   "x": 260,
+   "y": 150,
+   "in": "p1",
+   "new": true
+  },
+  {
+   "id": "sg",
+   "icon": "SecurityGroup",
+   "label": "3  Security groups",
+   "x": 460,
+   "y": 150,
+   "in": "p1",
+   "new": true
+  },
+  {
+   "id": "pg",
+   "icon": "PublicGateway",
+   "label": "4  Public gateway\nvme-pgw",
+   "x": 660,
+   "y": 150,
+   "in": "p1",
+   "new": true
+  },
+  {
+   "id": "tg",
+   "icon": "TransitGateway",
+   "label": "5  Attach to tgw-de\n(existing)",
+   "x": 860,
+   "y": 150,
+   "in": "p1"
+  },
+  {
+   "id": "dns",
+   "icon": "DNS",
+   "label": "6  Private DNS zone",
+   "x": 60,
+   "y": 400,
+   "in": "p2",
+   "new": true
+  },
+  {
+   "id": "log",
+   "icon": "Logging",
+   "label": "7  Cloud Logs and Monitoring",
+   "x": 260,
+   "y": 400,
+   "in": "p2",
+   "new": true
+  },
+  {
+   "id": "bm",
+   "icon": "BareMetal",
+   "label": "8  Two bare metal hosts\nfive interfaces each",
+   "x": 460,
+   "y": 400,
+   "in": "p2",
+   "new": true
+  },
+  {
+   "id": "nfs",
+   "icon": "FileStorage",
+   "label": "9  NFS share",
+   "x": 660,
+   "y": 400,
+   "in": "p2",
+   "new": true
+  },
+  {
+   "id": "kp",
+   "icon": "KeyProtect",
+   "label": "10  Key Protect root key\nand COS buckets",
+   "x": 60,
+   "y": 650,
+   "in": "p3",
+   "new": true
+  },
+  {
+   "id": "vme",
+   "icon": "VirtualServer",
+   "label": "11  VME packages, Manager\nand HVM cluster",
+   "x": 260,
+   "y": 650,
+   "in": "p3",
+   "new": true
+  },
+  {
+   "id": "smoke",
+   "icon": "Monitoring",
+   "label": "12  Smoke test and SCC baseline",
+   "x": 460,
+   "y": 650,
+   "in": "p3",
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "vpc",
+   "to": "sn",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "sn",
+   "to": "sg",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "sg",
+   "to": "pg",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "pg",
+   "to": "tg",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "dns",
+   "to": "log",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "log",
+   "to": "bm",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "bm",
+   "to": "nfs",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "kp",
+   "to": "vme",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "vme",
+   "to": "smoke",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "p1",
+   "to": "p2",
+   "label": "then",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "p2",
+   "to": "p3",
+   "label": "then",
+   "exit": "bottom",
+   "entry": "top"
+  }
+ ],
+ "legend": [
+  "Bold: created in the build guide",
+  "1-5  Network (steps 1 to 7)",
+  "6-7  DNS and observability (steps 8 to 10)",
+  "8-9  Hosts and storage (steps 11 to 20)",
+  "10-12  VME, cluster, tests, compliance (steps 21 to 32)"
+ ]
+}

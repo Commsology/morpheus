@@ -1,0 +1,198 @@
+{
+ "title": "Disaster recovery data flow: Zerto for HPE VME (CDP)",
+ "frames": [
+  {
+   "id": "ps",
+   "type": "vpc",
+   "label": "Protected site: eu-de",
+   "fit": true
+  },
+  {
+   "id": "rs",
+   "type": "vpc",
+   "label": "Recovery site: eu-gb",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "zv1",
+   "icon": "ClusterManagement",
+   "label": "1  Zerto Virtual Manager\n(ZVM)",
+   "x": 40,
+   "y": 150,
+   "in": "ps",
+   "new": true
+  },
+  {
+   "id": "vpg",
+   "icon": "Group",
+   "label": "2  Virtual Protection Group\n(application-aware,\nboot order defined)",
+   "x": 40,
+   "y": 330,
+   "in": "ps",
+   "new": true
+  },
+  {
+   "id": "h1",
+   "icon": "BareMetal",
+   "label": "3  vme-bm-01 + VRA",
+   "x": 280,
+   "y": 150,
+   "in": "ps",
+   "new": true
+  },
+  {
+   "id": "h2",
+   "icon": "BareMetal",
+   "label": "3  vme-bm-02 + VRA",
+   "x": 280,
+   "y": 330,
+   "in": "ps",
+   "new": true
+  },
+  {
+   "id": "pvm",
+   "icon": "VirtualServer",
+   "label": "Protected production VMs:\nwrites intercepted at libvirt/QEMU\nlayer; QEMU guest agent for Re-IP",
+   "x": 280,
+   "y": 510,
+   "in": "ps"
+  },
+  {
+   "id": "r1",
+   "icon": "BareMetal",
+   "label": "4  HVM host A + VRA",
+   "x": 590,
+   "y": 150,
+   "in": "rs",
+   "new": true
+  },
+  {
+   "id": "r2",
+   "icon": "BareMetal",
+   "label": "4  HVM host B + VRA",
+   "x": 590,
+   "y": 330,
+   "in": "rs",
+   "new": true
+  },
+  {
+   "id": "zv2",
+   "icon": "ClusterManagement",
+   "label": "Peer ZVM",
+   "x": 790,
+   "y": 150,
+   "in": "rs",
+   "new": true
+  },
+  {
+   "id": "jr",
+   "icon": "Snapshot",
+   "label": "5  Journal: rolling\n24 h to 7 days\nof writes per VM",
+   "x": 790,
+   "y": 330,
+   "in": "rs",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "rvm",
+   "icon": "VirtualServer",
+   "label": "Recovery VMs\n(latent until failover)",
+   "x": 590,
+   "y": 520,
+   "in": "rs",
+   "label_side": "right"
+  },
+  {
+   "id": "tn",
+   "icon": "NetworkInterface",
+   "label": "Isolated test network\nfor failover drills",
+   "x": 590,
+   "y": 700,
+   "in": "rs"
+  },
+  {
+   "id": "cos",
+   "icon": "ObjectStorage",
+   "label": "6  IBM Cloud Object Storage\nlong-term retention target\n(daily, immutable)",
+   "x": 790,
+   "y": 520,
+   "in": "rs",
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "zv1",
+   "to": "h1",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "vpg",
+   "to": "h2",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "vpg",
+   "to": "pvm",
+   "label": "protects",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "h1",
+   "to": "r1",
+   "label": "CDP stream",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "h2",
+   "to": "r2",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "zv2",
+   "to": "r1",
+   "label": "",
+   "exit": "left",
+   "entry": "right"
+  },
+  {
+   "from": "r2",
+   "to": "jr",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "rvm",
+   "to": "tn",
+   "label": "failover drills",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "jr",
+   "to": "cos",
+   "label": "daily LTR",
+   "exit": "bottom",
+   "entry": "top"
+  }
+ ],
+ "legend": [
+  "Bold: Zerto resources",
+  "Continuous Data Protection: writes replicate in",
+  "near-real time (seconds RPO)",
+  "No VMware to HVM replication at initial release",
+  "VRAs use more host CPU and memory than vSphere VAIO"
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "title": "Part 4: integrations, baseline, teardown and recovery",
+ "frames": [
+  {
+   "id": "a",
+   "type": "generic",
+   "label": "Connect, record and check",
+   "fit": true
+  },
+  {
+   "id": "b",
+   "type": "generic",
+   "label": "Operate and repair",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "vc",
+   "icon": "VMwareVCenter",
+   "label": "1  vCenter and NSX-T\nintegrations (step 30)",
+   "x": 40,
+   "y": 150,
+   "in": "a",
+   "new": true
+  },
+  {
+   "id": "doc",
+   "icon": "Code",
+   "label": "2  DEPLOYED.md record\n(step 31)",
+   "x": 40,
+   "y": 350,
+   "in": "a",
+   "new": true
+  },
+  {
+   "id": "scc",
+   "icon": "ibm2/security/governance_risk_compliance",
+   "label": "3  SCC compliance\nbaseline (step 32)",
+   "x": 40,
+   "y": 550,
+   "in": "a",
+   "new": true
+  },
+  {
+   "id": "hub",
+   "icon": "BareMetal",
+   "label": "The finished VME build\nparts 1 to 3",
+   "x": 480,
+   "y": 350,
+   "label_side": "top"
+  },
+  {
+   "id": "td",
+   "icon": "ibm2/management/cloud_management",
+   "label": "4  Teardown, in\nreverse order",
+   "x": 880,
+   "y": 150,
+   "in": "b",
+   "new": true
+  },
+  {
+   "id": "tr",
+   "icon": "ibm2/management/alert_notification",
+   "label": "5  Troubleshooting\ntables",
+   "x": 880,
+   "y": 350,
+   "in": "b",
+   "new": true
+  },
+  {
+   "id": "rc",
+   "icon": "Snapshot",
+   "label": "6  Recovery\nprocedures",
+   "x": 880,
+   "y": 550,
+   "in": "b",
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "hub",
+   "to": "vc",
+   "label": "integrated with",
+   "exit": "left",
+   "entry": "right"
+  },
+  {
+   "from": "hub",
+   "to": "doc",
+   "label": "recorded in",
+   "exit": "left",
+   "entry": "right"
+  },
+  {
+   "from": "scc",
+   "to": "hub",
+   "label": "scans",
+   "exit": "right",
+   "entry": "bottom"
+  },
+  {
+   "from": "td",
+   "to": "hub",
+   "label": "removes",
+   "exit": "left",
+   "entry": "right"
+  },
+  {
+   "from": "tr",
+   "to": "hub",
+   "label": "diagnoses",
+   "exit": "left",
+   "entry": "right"
+  },
+  {
+   "from": "rc",
+   "to": "hub",
+   "label": "restores",
+   "exit": "left",
+   "entry": "bottom"
+  }
+ ],
+ "legend": [
+  "Bold: covered in part 4",
+  "1-3  Integrations, record, compliance (steps 30 to 32)",
+  "4-6  Teardown, troubleshooting, recovery"
+ ]
+}

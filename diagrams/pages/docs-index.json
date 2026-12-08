@@ -1,0 +1,84 @@
+{
+ "title": "Reading order for the VME on IBM Cloud documents",
+ "frames": [],
+ "nodes": [
+  {
+   "id": "r",
+   "icon": "Browser",
+   "label": "1  README\nthe design in brief",
+   "x": 60,
+   "y": 168,
+   "new": true
+  },
+  {
+   "id": "g",
+   "icon": "Code",
+   "label": "2  Getting started",
+   "x": 280,
+   "y": 168,
+   "new": true
+  },
+  {
+   "id": "a",
+   "icon": "CloudManagement",
+   "label": "3  Architecture",
+   "x": 500,
+   "y": 168,
+   "new": true
+  },
+  {
+   "id": "nw",
+   "icon": "NetworkInterface",
+   "label": "4  Network reference",
+   "x": 720,
+   "y": 168,
+   "new": true
+  },
+  {
+   "id": "b",
+   "icon": "Code",
+   "label": "5  Build guide",
+   "x": 940,
+   "y": 168,
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "r",
+   "to": "g",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "g",
+   "to": "a",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "a",
+   "to": "nw",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "nw",
+   "to": "b",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: the documents in this section",
+  "1  Orientation and glossary",
+  "2  First path through the build",
+  "3  Design and responsibilities",
+  "4  VM networking on HVM and VPC",
+  "5  Build steps; then operations and migration"
+ ]
+}

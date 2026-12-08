@@ -1,0 +1,242 @@
+{
+ "title": "VME on IBM Cloud VPC bare metal: the design in one picture",
+ "frames": [
+  {
+   "id": "region",
+   "type": "region",
+   "label": "Region eu-de, resource group vme-lab-rg",
+   "fit": true
+  },
+  {
+   "id": "vpc",
+   "type": "vpc",
+   "label": "1  VPC vme-vpc (10.10.0.0/16)",
+   "fit": true,
+   "in": "region"
+  },
+  {
+   "id": "zone",
+   "type": "zone",
+   "label": "Zone eu-de-2",
+   "fit": true,
+   "in": "vpc"
+  },
+  {
+   "id": "cluster",
+   "type": "classic",
+   "label": "3  HVM cluster: agents, scheduler, HA, live migration",
+   "fit": true,
+   "in": "zone"
+  },
+  {
+   "id": "svc",
+   "type": "cloud",
+   "label": "6  IBM Cloud platform services",
+   "fit": true,
+   "in": "region"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "inet",
+   "icon": "Internet",
+   "label": "Internet",
+   "x": 150,
+   "y": 150
+  },
+  {
+   "id": "tgw",
+   "icon": "TransitGateway",
+   "label": "Transit gateway\ntgw-de (existing)",
+   "x": 150,
+   "y": 370,
+   "label_side": "left"
+  },
+  {
+   "id": "op",
+   "icon": "User",
+   "label": "Operator workstation\n(VPN to tgw-de)",
+   "x": 20,
+   "y": 620
+  },
+  {
+   "id": "ten",
+   "icon": "User",
+   "label": "Tenant VM users\n(floating IP or tgw-de path)",
+   "x": 170,
+   "y": 620
+  },
+  {
+   "id": "pgw",
+   "icon": "PublicGateway",
+   "label": "7  Public gateway\nvme-pgw",
+   "x": 370,
+   "y": 150,
+   "in": "zone",
+   "new": true
+  },
+  {
+   "id": "bm1",
+   "icon": "BareMetal",
+   "label": "4  Bare metal vme-bm-01\nHVM host + Manager VM",
+   "x": 580,
+   "y": 150,
+   "in": "cluster",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "bm2",
+   "icon": "BareMetal",
+   "label": "4  Bare metal vme-bm-02\nHVM host",
+   "x": 790,
+   "y": 150,
+   "in": "cluster",
+   "new": true
+  },
+  {
+   "id": "mgr",
+   "icon": "VirtualServer",
+   "label": "2  VME Manager appliance\nvme-mgr-01\n(runs on vme-bm-01)",
+   "x": 580,
+   "y": 350,
+   "in": "zone",
+   "new": true
+  },
+  {
+   "id": "nfs",
+   "icon": "FileStorage",
+   "label": "5  File Storage for VPC\nvme-datastore (NFS share)",
+   "x": 790,
+   "y": 350,
+   "in": "zone",
+   "new": true
+  },
+  {
+   "id": "dns",
+   "icon": "DNS",
+   "label": "6  DNS Services",
+   "x": 380,
+   "y": 620,
+   "in": "svc",
+   "new": true
+  },
+  {
+   "id": "kp",
+   "icon": "KeyProtect",
+   "label": "6  Key Protect",
+   "x": 545,
+   "y": 620,
+   "in": "svc",
+   "new": true
+  },
+  {
+   "id": "log",
+   "icon": "Logging",
+   "label": "6  IBM Cloud Logs",
+   "x": 710,
+   "y": 620,
+   "in": "svc",
+   "new": true
+  },
+  {
+   "id": "atr",
+   "icon": "Auditing",
+   "label": "6  Activity Tracker",
+   "x": 875,
+   "y": 620,
+   "in": "svc",
+   "new": true
+  },
+  {
+   "id": "mon",
+   "icon": "Monitoring",
+   "label": "6  IBM Cloud\nMonitoring",
+   "x": 380,
+   "y": 800,
+   "in": "svc",
+   "new": true
+  },
+  {
+   "id": "scc",
+   "icon": "ibm2/security/governance_risk_compliance",
+   "label": "6  Security and\nCompliance Center",
+   "x": 545,
+   "y": 800,
+   "in": "svc",
+   "new": true
+  },
+  {
+   "id": "cos",
+   "icon": "ObjectStorage",
+   "label": "6  Cloud Object\nStorage (optional)",
+   "x": 710,
+   "y": 800,
+   "in": "svc",
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "pgw",
+   "to": "inet",
+   "label": "outbound",
+   "exit": "left",
+   "entry": "right"
+  },
+  {
+   "from": "vpc",
+   "to": "tgw",
+   "label": "",
+   "exit": "left",
+   "entry": "right",
+   "arrow": "both"
+  },
+  {
+   "from": "op",
+   "to": "tgw",
+   "label": "",
+   "exit": "top",
+   "entry": "bottom"
+  },
+  {
+   "from": "ten",
+   "to": "tgw",
+   "label": "",
+   "exit": "top",
+   "entry": "bottom"
+  },
+  {
+   "from": "cluster",
+   "to": "pgw",
+   "label": "",
+   "exit": "left",
+   "entry": "right"
+  },
+  {
+   "from": "cluster",
+   "to": "nfs",
+   "label": "",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "mgr",
+   "to": "bm1",
+   "label": "runs on",
+   "exit": "top",
+   "entry": "bottom"
+  }
+ ],
+ "legend": [
+  "Bold: the design described in this repository",
+  "Grey: users, internet and the existing transit gateway",
+  "1  VPC with five subnets, one per host interface",
+  "2  VME Manager appliance (UI, API, catalog, provisioning)",
+  "3  HVM cluster control plane",
+  "4  Two bare metal hosts run the HVM hypervisor",
+  "5  Shared NFS datastore for VM disks",
+  "6  IBM Cloud platform services",
+  "7  Outbound internet access"
+ ]
+}

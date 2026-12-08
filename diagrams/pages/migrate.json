@@ -1,0 +1,116 @@
+{
+ "title": "How a VM moves from vCenter to the VME HVM cluster",
+ "legend": [
+  "1 Register the vCenter as a Morpheus cloud and sync its inventory",
+  "2 The Manager licence must report migrations and discovery as true",
+  "3 A migration plan copies the disks of the powered-off source VM with virt-v2v",
+  "4 The new VM starts on the HVM cluster on a Compute VLAN and the vme-datastore"
+ ],
+ "frames": [
+  {
+   "id": "src",
+   "type": "enterprise",
+   "label": "Source: vCenter",
+   "fit": true
+  },
+  {
+   "id": "vpc",
+   "type": "vpc",
+   "label": "VPC vme-vpc",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "vc",
+   "icon": "VMwareVCenter",
+   "label": "vCenter\nregistered as a cloud",
+   "x": 60,
+   "y": 150,
+   "in": "src"
+  },
+  {
+   "id": "vm",
+   "icon": "VMwareVM",
+   "label": "Source VM",
+   "x": 60,
+   "y": 430,
+   "in": "src"
+  },
+  {
+   "id": "mgr",
+   "icon": "VirtualServer",
+   "label": "VME Manager\nmigration plan, virt-v2v",
+   "x": 420,
+   "y": 290,
+   "in": "vpc",
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "h",
+   "icon": "BareMetal",
+   "label": "HVM host",
+   "x": 700,
+   "y": 290,
+   "in": "vpc",
+   "new": true,
+   "callout": 3
+  },
+  {
+   "id": "ds",
+   "icon": "FileStorage",
+   "label": "vme-datastore\n(NFS)",
+   "x": 940,
+   "y": 150,
+   "in": "vpc"
+  },
+  {
+   "id": "nvm",
+   "icon": "VirtualServer",
+   "label": "New VM\non a Compute VLAN",
+   "x": 940,
+   "y": 430,
+   "in": "vpc",
+   "new": true,
+   "callout": 4
+  }
+ ],
+ "edges": [
+  {
+   "from": "vc",
+   "to": "mgr",
+   "label": "1 register, sync",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "vm",
+   "to": "mgr",
+   "label": "3 disks read",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "mgr",
+   "to": "h",
+   "label": "3 disks written",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "h",
+   "to": "ds",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "h",
+   "to": "nvm",
+   "label": "4 start",
+   "exit": "right",
+   "entry": "left"
+  }
+ ]
+}

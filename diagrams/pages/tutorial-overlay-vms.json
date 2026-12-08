@@ -1,0 +1,111 @@
+{
+ "title": "Two VMs ping each other across the HVM overlay",
+ "legend": [
+  "1 The Tutorial Overlay network is bound to the vxln bridge on both hosts",
+  "2 VM-A vme-overlay-vm-01, 192.168.50.10, on host vme-bm-01",
+  "3 VM-B vme-overlay-vm-02, 192.168.50.11, on host vme-bm-02",
+  "4 Ping, arping and tcpdump on the underlay NIC prove the traffic crosses the tunnel"
+ ],
+ "frames": [
+  {
+   "id": "vpc",
+   "type": "vpc",
+   "label": "VPC vme-vpc",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "v1",
+   "icon": "VirtualServer",
+   "label": "VM-A\n192.168.50.10",
+   "x": 60,
+   "y": 150,
+   "in": "vpc",
+   "new": true,
+   "callout": 2,
+   "label_side": "right"
+  },
+  {
+   "id": "v2",
+   "icon": "VirtualServer",
+   "label": "VM-B\n192.168.50.11",
+   "x": 520,
+   "y": 150,
+   "in": "vpc",
+   "new": true,
+   "callout": 3,
+   "label_side": "right"
+  },
+  {
+   "id": "h1",
+   "icon": "BareMetal",
+   "label": "Host vme-bm-01\n10.10.0.4\nvxln bridge",
+   "x": 60,
+   "y": 350,
+   "in": "vpc",
+   "label_side": "left"
+  },
+  {
+   "id": "h2",
+   "icon": "BareMetal",
+   "label": "Host vme-bm-02\n10.10.0.5\nvxln bridge",
+   "x": 520,
+   "y": 350,
+   "in": "vpc",
+   "label_side": "right"
+  },
+  {
+   "id": "ov",
+   "icon": "NetworkInterface",
+   "label": "Tutorial Overlay network\n192.168.50.0/24\nbound to vxln on both hosts",
+   "x": 290,
+   "y": 560,
+   "in": "vpc",
+   "new": true,
+   "callout": 1
+  }
+ ],
+ "edges": [
+  {
+   "from": "v1",
+   "to": "h1",
+   "label": "",
+   "exit": "bottom",
+   "entry": "top",
+   "arrow": "none"
+  },
+  {
+   "from": "v2",
+   "to": "h2",
+   "label": "",
+   "exit": "bottom",
+   "entry": "top",
+   "arrow": "none"
+  },
+  {
+   "from": "h1",
+   "to": "h2",
+   "label": "4 tunnel",
+   "exit": "right",
+   "entry": "left",
+   "arrow": "both"
+  },
+  {
+   "from": "ov",
+   "to": "h1",
+   "label": "bound",
+   "exit": "left",
+   "entry": "bottom",
+   "dashed": true
+  },
+  {
+   "from": "ov",
+   "to": "h2",
+   "label": "bound",
+   "exit": "right",
+   "entry": "bottom",
+   "dashed": true
+  }
+ ]
+}

@@ -1,0 +1,127 @@
+{
+ "title": "The three layers a VM network crosses",
+ "frames": [
+  {
+   "id": "mgr",
+   "type": "generic",
+   "label": "VME Manager",
+   "fit": true
+  },
+  {
+   "id": "host",
+   "type": "generic",
+   "label": "HVM host",
+   "fit": true
+  },
+  {
+   "id": "vpc",
+   "type": "vpc",
+   "label": "IBM Cloud VPC",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "net",
+   "icon": "NetworkInterface",
+   "label": "1  Network object\n(Infrastructure > Networks)\ntype, bridge, VLAN tag",
+   "x": 60,
+   "y": 150,
+   "in": "mgr",
+   "new": true
+  },
+  {
+   "id": "vm",
+   "icon": "VirtualServer",
+   "label": "2  Tenant VM\n(libvirt tap interface)",
+   "x": 400,
+   "y": 150,
+   "in": "host",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "br",
+   "icon": "Router",
+   "label": "3  OVS bridge cmpt",
+   "x": 400,
+   "y": 350,
+   "in": "host",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "up",
+   "icon": "NetworkInterface",
+   "label": "4  Uplink wkld0\n(pci3-workload)",
+   "x": 400,
+   "y": 550,
+   "in": "host",
+   "new": true
+  },
+  {
+   "id": "vni",
+   "icon": "NetworkInterface",
+   "label": "5  VNI on\nsubnet-workload",
+   "x": 720,
+   "y": 550,
+   "in": "vpc",
+   "new": true
+  },
+  {
+   "id": "sg",
+   "icon": "SecurityGroup",
+   "label": "Security group\nsg-workload",
+   "x": 720,
+   "y": 350,
+   "in": "vpc",
+   "label_side": "right"
+  }
+ ],
+ "edges": [
+  {
+   "from": "net",
+   "to": "vm",
+   "label": "",
+   "exit": "right",
+   "entry": "left",
+   "dashed": true
+  },
+  {
+   "from": "vm",
+   "to": "br",
+   "label": "",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "br",
+   "to": "up",
+   "label": "",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "up",
+   "to": "vni",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "sg",
+   "to": "vni",
+   "label": "filters",
+   "exit": "bottom",
+   "entry": "top"
+  }
+ ],
+ "legend": [
+  "Bold: components a workload network uses",
+  "1  Manager object that renders the libvirt interface",
+  "2  VM attached at provisioning time",
+  "3  Bridge owned by Morpheus",
+  "4  Host NIC trunked into the VPC",
+  "5  VPC interface the fabric sees"
+ ]
+}

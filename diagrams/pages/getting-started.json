@@ -1,0 +1,127 @@
+{
+ "title": "What to have ready before you start the VME build",
+ "legend": [
+  "1 Operator workstation with the .env file, the VME ISO and the tools",
+  "2 IBM Cloud API key in IBMCLOUD_API_KEY",
+  "3 Existing resources: resource group, transit gateway tgw-de, VPC SSH key vme-key",
+  "4 VPN or Direct Link that ends on the transit gateway"
+ ],
+ "frames": [
+  {
+   "id": "vpc",
+   "type": "vpc",
+   "label": "VPC vme-vpc 10.10.0.0/16, built by the build guide",
+   "fit": true,
+   "muted": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "key",
+   "icon": "IdentityAccessManagement",
+   "label": "IBM Cloud API key",
+   "x": 40,
+   "y": 150,
+   "new": true,
+   "callout": 2
+  },
+  {
+   "id": "ws",
+   "icon": "User",
+   "label": "Operator workstation\n.env, VME ISO, tools",
+   "x": 190,
+   "y": 150,
+   "new": true,
+   "callout": 1
+  },
+  {
+   "id": "tgw",
+   "icon": "TransitGateway",
+   "label": "Transit gateway tgw-de\nresource group vme-lab-rg\nSSH key vme-key",
+   "x": 340,
+   "y": 150,
+   "new": true,
+   "label_side": "right",
+   "callout": 3
+  },
+  {
+   "id": "mgr",
+   "icon": "VirtualServer",
+   "label": "VME Manager\nvme-mgr-01",
+   "x": 470,
+   "y": 390,
+   "in": "vpc"
+  },
+  {
+   "id": "h1",
+   "icon": "BareMetal",
+   "label": "HVM host\nvme-bm-01",
+   "x": 690,
+   "y": 390,
+   "in": "vpc"
+  },
+  {
+   "id": "h2",
+   "icon": "BareMetal",
+   "label": "HVM host\nvme-bm-02",
+   "x": 900,
+   "y": 390,
+   "in": "vpc",
+   "label_side": "right"
+  },
+  {
+   "id": "nfs",
+   "icon": "FileStorage",
+   "label": "NFS share\nshared datastore",
+   "x": 900,
+   "y": 610,
+   "in": "vpc"
+  }
+ ],
+ "edges": [
+  {
+   "from": "key",
+   "to": "ws",
+   "label": "in .env",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "ws",
+   "to": "tgw",
+   "label": "4 VPN",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "tgw",
+   "to": "mgr",
+   "label": "",
+   "exit": "bottom",
+   "entry": "left"
+  },
+  {
+   "from": "mgr",
+   "to": "h1",
+   "label": "",
+   "exit": "right",
+   "entry": "left",
+   "arrow": "both"
+  },
+  {
+   "from": "h1",
+   "to": "h2",
+   "label": "",
+   "exit": "right",
+   "entry": "left",
+   "arrow": "both"
+  },
+  {
+   "from": "h2",
+   "to": "nfs",
+   "label": "",
+   "exit": "bottom",
+   "entry": "top"
+  }
+ ]
+}

@@ -1,0 +1,216 @@
+{
+ "title": "Migration data flow: VMware vSphere to VME (cold migration)",
+ "frames": [
+  {
+   "id": "src",
+   "type": "generic",
+   "label": "VMware vSphere",
+   "fit": true,
+   "muted": true
+  },
+  {
+   "id": "mgr",
+   "type": "vpc",
+   "label": "VME Manager (Morpheus migration tool)",
+   "fit": true
+  },
+  {
+   "id": "tgt",
+   "type": "generic",
+   "label": "Target: VME on VPC",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "vc",
+   "icon": "VMwareVCenter",
+   "label": "vCenter Server",
+   "x": 60,
+   "y": 150,
+   "in": "src"
+  },
+  {
+   "id": "rb",
+   "icon": "VMwareVM",
+   "label": "Source VMs kept\n(powered off after\ncutover, for rollback)",
+   "x": 60,
+   "y": 350,
+   "in": "src",
+   "label_side": "right"
+  },
+  {
+   "id": "esxi",
+   "icon": "VMwareESXi",
+   "label": "ESXi cluster, VM on\nVMFS or vSAN\n(VMDK disks)",
+   "x": 60,
+   "y": 570,
+   "in": "src"
+  },
+  {
+   "id": "plan",
+   "icon": "ClusterManagement",
+   "label": "1  Migration Plan\nsource and target\nClouds",
+   "x": 330,
+   "y": 150,
+   "in": "mgr",
+   "new": true,
+   "label_side": "top"
+  },
+  {
+   "id": "nmap",
+   "icon": "NetworkInterface",
+   "label": "Network mapping\nport group to OVS\nnetwork or VLAN",
+   "x": 330,
+   "y": 350,
+   "in": "mgr",
+   "new": true
+  },
+  {
+   "id": "preck",
+   "icon": "Auditing",
+   "label": "2  Pre-flight checks\nguest OS, BIOS or\nUEFI, disk format",
+   "x": 550,
+   "y": 150,
+   "in": "mgr",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "conv",
+   "icon": "Image",
+   "label": "3  VMDK to qcow2\nconversion and driver\nsubstitution",
+   "x": 550,
+   "y": 350,
+   "in": "mgr",
+   "new": true
+  },
+  {
+   "id": "val",
+   "icon": "Monitoring",
+   "label": "6  Post-migration\nvalidation: boot and\nper-VM result",
+   "x": 550,
+   "y": 570,
+   "in": "mgr",
+   "new": true
+  },
+  {
+   "id": "hvm",
+   "icon": "ClusterManagement",
+   "label": "HVM cluster\n(Layout 1.2)",
+   "x": 880,
+   "y": 150,
+   "in": "tgt",
+   "label_side": "right"
+  },
+  {
+   "id": "ds",
+   "icon": "FileStorage",
+   "label": "4  vme-datastore\n(NFS share)",
+   "x": 880,
+   "y": 350,
+   "in": "tgt",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "vm",
+   "icon": "VirtualServer",
+   "label": "5  qcow2 VM\nregistered in HVM,\non OVS network, booted",
+   "x": 880,
+   "y": 570,
+   "in": "tgt",
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "vc",
+   "to": "plan",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "plan",
+   "to": "preck",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "preck",
+   "to": "conv",
+   "label": "",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "plan",
+   "to": "nmap",
+   "label": "uses",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "esxi",
+   "to": "conv",
+   "label": "disks",
+   "exit": "right",
+   "entry": "left",
+   "waypoints": [
+    [
+     470,
+     594
+    ],
+    [
+     470,
+     374
+    ]
+   ]
+  },
+  {
+   "from": "esxi",
+   "to": "rb",
+   "label": "kept",
+   "exit": "top",
+   "entry": "bottom"
+  },
+  {
+   "from": "conv",
+   "to": "ds",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "hvm",
+   "to": "ds",
+   "label": "mounts",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "ds",
+   "to": "vm",
+   "label": "",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "vm",
+   "to": "val",
+   "label": "",
+   "exit": "left",
+   "entry": "right"
+  }
+ ],
+ "legend": [
+  "Bold: created or run by the migration",
+  "Grey: the existing VMware environment",
+  "Cold migration only: no running state moves",
+  "Downtime = transfer + conversion + boot time",
+  "Out of scope: delta sync, vApp as a unit,",
+  "RDM, vGPU and SR-IOV preservation"
+ ]
+}

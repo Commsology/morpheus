@@ -1,0 +1,253 @@
+{
+ "title": "Five host interfaces, five subnets, the Manager and the region services",
+ "frames": [
+  {
+   "id": "cloud",
+   "type": "cloud",
+   "label": "11-15  IBM Cloud services in eu-de",
+   "fit": true
+  },
+  {
+   "id": "vpc",
+   "type": "vpc",
+   "label": "VPC vme-vpc (10.10.0.0/16), zone eu-de-2",
+   "fit": true
+  },
+  {
+   "id": "s1",
+   "type": "subnet",
+   "label": "2  vme-subnet-mgmt 10.10.0.0/24\npci1, mgmt0; SG vme-sg-mgmt\nPublic gateway attached",
+   "x": 300,
+   "y": 300,
+   "w": 300,
+   "h": 95,
+   "in": "vpc"
+  },
+  {
+   "id": "s2",
+   "type": "subnet",
+   "label": "3  subnet-migration 10.10.10.0/24\npci2, mig0, MTU 9000; vme-sg-migration\nNo public gateway",
+   "x": 300,
+   "y": 430,
+   "w": 300,
+   "h": 95,
+   "in": "vpc"
+  },
+  {
+   "id": "s3",
+   "type": "subnet",
+   "label": "4  subnet-workload 10.10.20.0/24\npci3, cmpt, IP spoofing on; vme-sg-workload\nPublic gateway attached",
+   "x": 300,
+   "y": 560,
+   "w": 300,
+   "h": 95,
+   "in": "vpc"
+  },
+  {
+   "id": "s4",
+   "type": "subnet",
+   "label": "5  subnet-storage 10.10.30.0/24\npci4, stor0, MTU 9000; vme-sg-storage\nNo public gateway",
+   "x": 300,
+   "y": 690,
+   "w": 300,
+   "h": 95,
+   "in": "vpc"
+  },
+  {
+   "id": "s5",
+   "type": "subnet",
+   "label": "6  vme-subnet-overlay 10.10.70.0/24\npci5, vxln; SG vme-sg-overlay\nNo public gateway",
+   "x": 300,
+   "y": 820,
+   "w": 300,
+   "h": 95,
+   "in": "vpc"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "dns",
+   "icon": "DNS",
+   "label": "11  vme-dns\nprivate zone\nvme.lab",
+   "x": 60,
+   "y": 100,
+   "in": "cloud",
+   "new": true
+  },
+  {
+   "id": "kp",
+   "icon": "KeyProtect",
+   "label": "12  vme-kp\nroot key\nvme-share-rootkey",
+   "x": 230,
+   "y": 100,
+   "in": "cloud",
+   "new": true
+  },
+  {
+   "id": "log",
+   "icon": "Logging",
+   "label": "13  vme-logs\nCloud Logs and\nActivity Tracker",
+   "x": 410,
+   "y": 100,
+   "in": "cloud",
+   "new": true
+  },
+  {
+   "id": "mon",
+   "icon": "Monitoring",
+   "label": "14  vme-monitoring\nIBM Cloud\nMonitoring",
+   "x": 590,
+   "y": 100,
+   "in": "cloud",
+   "new": true
+  },
+  {
+   "id": "scc",
+   "icon": "ibm2/security/governance_risk_compliance",
+   "label": "15  vme-scc\nSecurity and\nCompliance Center",
+   "x": 770,
+   "y": 100,
+   "in": "cloud",
+   "new": true
+  },
+  {
+   "id": "mgr",
+   "icon": "VirtualServer",
+   "label": "9  VME Manager VM vme-mgr-01\n10.10.0.20, runs on vme-bm-01",
+   "x": 60,
+   "y": 324,
+   "in": "vpc",
+   "new": true
+  },
+  {
+   "id": "host",
+   "icon": "BareMetal",
+   "label": "1  Bare metal hosts\nUbuntu 24.04 + VME\nvme-bm-01, vme-bm-02",
+   "x": 60,
+   "y": 584,
+   "in": "vpc",
+   "new": true
+  },
+  {
+   "id": "vdef",
+   "icon": "ACL",
+   "label": "10  VPC defaults renamed:\nvme-acl-main, vme-rt-main,\nvme-sg-vpc-baseline (unused)",
+   "x": 60,
+   "y": 844,
+   "in": "vpc",
+   "new": true
+  },
+  {
+   "id": "tgw",
+   "icon": "TransitGateway",
+   "label": "Transit gateway\ntgw-de (existing)",
+   "x": 880,
+   "y": 324,
+   "in": "vpc"
+  },
+  {
+   "id": "pgw",
+   "icon": "PublicGateway",
+   "label": "8  Public gateway\nvme-pgw",
+   "x": 700,
+   "y": 454,
+   "in": "vpc",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "nfs",
+   "icon": "FileStorage",
+   "label": "7  File share\nshare-vme-datastore",
+   "x": 700,
+   "y": 714,
+   "in": "vpc",
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "host",
+   "to": "s1",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "host",
+   "to": "s2",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "host",
+   "to": "s3",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "host",
+   "to": "s4",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "host",
+   "to": "s5",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "mgr",
+   "to": "s1",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "s4",
+   "to": "nfs",
+   "label": "",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "s1",
+   "to": "pgw",
+   "label": "",
+   "exit": "right",
+   "entry": "top"
+  },
+  {
+   "from": "s3",
+   "to": "pgw",
+   "label": "",
+   "exit": "right",
+   "entry": "bottom"
+  },
+  {
+   "from": "s1",
+   "to": "tgw",
+   "label": "",
+   "exit": "right",
+   "entry": "left",
+   "dashed": true
+  }
+ ],
+ "legend": [
+  "Bold: the design in this document",
+  "Grey: existing account network",
+  "1  Hosts, five PCI interfaces, one role each",
+  "2-6  One subnet and security group per interface",
+  "7  NFS datastore on the storage subnet",
+  "8  Public gateway on mgmt and workload only",
+  "9  Manager VM on the mgmt subnet",
+  "10  VPC default ACL, route table, SG",
+  "11-15  Region services",
+  "Dashed: operator path over tgw-de to the mgmt subnet"
+ ]
+}

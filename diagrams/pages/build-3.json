@@ -1,0 +1,110 @@
+{
+ "title": "Part 3: the VME install, cluster and first VM",
+ "frames": [
+  {
+   "id": "cl",
+   "type": "vpc",
+   "label": "3  HVM cluster (step 25)",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "mgr",
+   "icon": "VirtualServer",
+   "label": "1-2  VME Manager VM\nvme-mgr-01: packages,\nsetup and certificate\n(steps 21 to 24)",
+   "x": 40,
+   "y": 288,
+   "new": true
+  },
+  {
+   "id": "ds",
+   "icon": "FileStorage",
+   "label": "4  NFS datastore\nregistered (step 26)",
+   "x": 400,
+   "y": 168,
+   "in": "cl",
+   "new": true
+  },
+  {
+   "id": "bk",
+   "icon": "ObjectStorage",
+   "label": "6  Storage buckets\nbacked by COS (step 27)",
+   "x": 640,
+   "y": 168,
+   "in": "cl",
+   "new": true
+  },
+  {
+   "id": "rt",
+   "icon": "Router",
+   "label": "5  OVS router\n(step 26)",
+   "x": 400,
+   "y": 408,
+   "in": "cl",
+   "new": true
+  },
+  {
+   "id": "vn",
+   "icon": "NetworkInterface",
+   "label": "7  VM networks\n(step 29)",
+   "x": 640,
+   "y": 408,
+   "in": "cl",
+   "new": true
+  },
+  {
+   "id": "img",
+   "icon": "Image",
+   "label": "8  Guest image in\nthe Library (step 28)",
+   "x": 840,
+   "y": 168,
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "vm",
+   "icon": "VirtualServer",
+   "label": "9  Smoke-test VM\n(step 29)",
+   "x": 840,
+   "y": 408,
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "mgr",
+   "to": "cl",
+   "label": "manages",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "rt",
+   "to": "vn",
+   "label": "carries",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "img",
+   "to": "vm",
+   "label": "boots from",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "vm",
+   "to": "vn",
+   "label": "attached to",
+   "exit": "left",
+   "entry": "right"
+  }
+ ],
+ "legend": [
+  "Bold: created in part 3",
+  "1-2  VME install and Manager setup",
+  "3-6  Cluster, datastore, router, buckets",
+  "7-9  Networks, image, first VM"
+ ]
+}

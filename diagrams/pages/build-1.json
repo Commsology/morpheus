@@ -1,0 +1,110 @@
+{
+ "title": "Part 1: the network and DNS the build creates",
+ "frames": [
+  {
+   "id": "vpc",
+   "type": "vpc",
+   "label": "1  VPC vme-vpc, zone eu-de-2",
+   "fit": true
+  }
+ ],
+ "nodes": [
+  {
+   "id": "chk",
+   "icon": "TransitGateway",
+   "label": "0 and 6  tgw-de (existing)\naddresses checked, then VPC attached",
+   "x": 60,
+   "y": 288
+  },
+  {
+   "id": "sn",
+   "icon": "NetworkInterface",
+   "label": "2  Five subnets",
+   "x": 480,
+   "y": 288,
+   "in": "vpc",
+   "new": true,
+   "label_side": "bottom"
+  },
+  {
+   "id": "rip",
+   "icon": "ibm2/vpc/Subnet",
+   "label": "3  Reserved IPs per host",
+   "x": 480,
+   "y": 98,
+   "in": "vpc",
+   "new": true,
+   "label_side": "right"
+  },
+  {
+   "id": "sg",
+   "icon": "SecurityGroup",
+   "label": "4  Five security groups",
+   "x": 260,
+   "y": 288,
+   "in": "vpc",
+   "new": true
+  },
+  {
+   "id": "pg",
+   "icon": "PublicGateway",
+   "label": "5  Public gateway\nvme-pgw",
+   "x": 700,
+   "y": 288,
+   "in": "vpc",
+   "new": true
+  },
+  {
+   "id": "dns",
+   "icon": "DNS",
+   "label": "7  Private DNS zone\nvme.lab",
+   "x": 60,
+   "y": 508,
+   "new": true
+  }
+ ],
+ "edges": [
+  {
+   "from": "chk",
+   "to": "vpc",
+   "label": "attached",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "rip",
+   "to": "sn",
+   "label": "",
+   "exit": "bottom",
+   "entry": "top"
+  },
+  {
+   "from": "sg",
+   "to": "sn",
+   "label": "filters",
+   "exit": "right",
+   "entry": "left"
+  },
+  {
+   "from": "pg",
+   "to": "sn",
+   "label": "outbound",
+   "exit": "left",
+   "entry": "right"
+  },
+  {
+   "from": "dns",
+   "to": "vpc",
+   "label": "resolves for",
+   "exit": "right",
+   "entry": "left"
+  }
+ ],
+ "legend": [
+  "Bold: created in part 1",
+  "Grey: existing account network",
+  "1-3  VPC, subnets, reserved IPs (steps 2 to 4)",
+  "0, 4-6  Address check, security groups, gateway, transit gateway attachment (steps 1 and 5 to 7)",
+  "7  DNS (step 8)"
+ ]
+}
