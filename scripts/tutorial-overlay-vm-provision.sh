@@ -9,8 +9,8 @@
 # can log in) and writes a netplan for the static overlay IP.
 #
 # Run twice, once per host:
-#   ./tutorial-overlay-vm-provision.sh --name vme-overlay-vm-01 --host bm-vme-01 --ip 192.168.50.10
-#   ./tutorial-overlay-vm-provision.sh --name vme-overlay-vm-02 --host bm-vme-02 --ip 192.168.50.11
+#   ./tutorial-overlay-vm-provision.sh --name vme-overlay-vm-01 --host vme-bm-01 --ip 192.168.50.10
+#   ./tutorial-overlay-vm-provision.sh --name vme-overlay-vm-02 --host vme-bm-02 --ip 192.168.50.11
 #
 # Idempotent: if an instance with the same name already exists and is running,
 # the script exits 0 after appending it to the state file (if missing).
@@ -33,10 +33,10 @@ set -uo pipefail
 
 usage() {
   cat <<EOF
-Usage: $0 --name <vm-name> --host bm-vme-XX --ip <overlay-ip>
+Usage: $0 --name <vm-name> --host vme-bm-XX --ip <overlay-ip>
 
   --name <vm>           VM name (e.g. vme-overlay-vm-01)
-  --host <host>         Morpheus host server name (bm-vme-01, bm-vme-02, ...)
+  --host <host>         Morpheus host server name (vme-bm-01, vme-bm-02, ...)
   --ip   <ip>           Static IPv4 inside VME_OVERLAY_CIDR (e.g. 192.168.50.10)
   --plan <code-or-name> Override plan resolution
   --image <name>        Override image resolution (substring is fine)

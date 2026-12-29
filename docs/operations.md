@@ -128,6 +128,8 @@ ssh -i ~/.ssh/vme_ed25519 root@${VME_BM01_MGMT_IP} \
 
 IBM updates both agent installers independently of the OS and of VME. A quarterly check compares the current installer with the pinned copy.
 
+On 28 December 2026 the host name `logs-router.cloud.ibm.com` in the download command below did not resolve in public DNS, so check the current installer location in IBM Cloud Logs documentation.
+
 ```bash
 # Operator workstation — re-resolve and re-pin the current installers
 cd ~/vme-artifacts
@@ -232,7 +234,7 @@ The `vme-key` VPC SSH key was uploaded at provisioning time. To rotate it:
 
 A third or Nth node adds capacity, and a third node adds production-style fencing to a cluster that starts with `HVM_NODES=2`.
 
-1. Update `VME_BM_COUNT` (and `HVM_NODES` in design discussion) to the new value.
+1. Update `VME_BM_COUNT`, the variable that sets the number of hosts (`HVM_NODES` in the design pages), to the new value.
 2. Run step 4 of [part 1 of the build guide](build-1-vpc-network-and-dns.md) for the new host octet only (for example `i=3` for `vme-bm-03`). It creates the new management, migration and storage reserved IPs.
 3. Run Step 8 for the new A record only (`vme-bm-03.vme.lab` with the management address that the host receives).
 4. Run Step 14 for the new host only.
@@ -389,7 +391,7 @@ The day-one alerts are defined in the observability section of [architecture.md]
 
 1. Check the IBM Cloud console. The `vme-datastore` lifecycle state is `stable` when the share is healthy.
 2. On any HVM host, run `dmesg | grep -i nfs` for errors and `df -h /mnt/vme-datastore` to confirm the mount.
-3. If the errors are on one host, the storage security group, the jumbo MTU or that host's mount configuration has drifted. Verify against steps 17 and 18 of [part 2 of the build guide](build-2-observability-hosts-and-storage.md).
+3. If the errors are on one host, the storage security group, the jumbo MTU or that host's mount configuration has drifted. Verify against steps 17 and 18 of [part 2b of the build guide](build-2b-hosts-and-host-setup.md).
 4. If the errors are on all hosts, File Storage for VPC has an issue. Open an IBM Cloud support case at once, because workload VM disks are at risk.
 
 ### Live migration stuck for more than 10 minutes

@@ -118,7 +118,7 @@ The variables fall into these groups. Each default is the value this build was t
 | Manager | `VME_ISO_PATH`, `VME_DEB_NAME`, `VME_QCOW2_GZ_NAME`, `VME_MGR_*` | ISO path, package names, and the Manager hostname `vme-mgr-01`, address `10.10.0.20`, netmask, gateway `10.10.0.1` and DNS. |
 | Services | `VME_LOGS_*`, `VME_MONITORING_*`, `VME_SCC_*` | Names and plans of the Logs, Monitoring and SCC instances, Logs retention (30 days) and the SCC profile name. |
 
-`VME_MGR_ADMIN_PASS` is the Manager's admin password. It is never written to a file. Set it in the shell when you need it:
+`VME_MGR_ADMIN_PASS` is the Manager's admin password. Keep it out of `.env` and set it in the shell when you need it. The optional step 30 in part 4 also puts it in `scripts/nsx.env` and `scripts/vcenter.env`; delete those two files when that step is done.
 
 ```bash
 read -s -p "VME admin password: " VME_MGR_ADMIN_PASS; export VME_MGR_ADMIN_PASS

@@ -234,7 +234,7 @@ curl -ks "${MGR_AUTH[@]}" "https://${VME_MGR_IP}/api/networks?phrase=net-" \
   | jq '.networks[]? | select(.type.code=="ovsPortGroup") | {id, name, vlanId, cidr}'
 ```
 
-The `exec` line at the top of the block sends everything the block prints to `DEPLOYED.md` as well as to the screen. Each `echo` line that starts with `##` is the heading of a section.
+The `exec` line at the top of the block sends everything the block prints to `DEPLOYED.md` as well as to the screen. Each `echo` line that starts with `##` is the heading of a section. The `date -d` option in the licence line is GNU-only: on macOS that line prints an error and leaves the date empty.
 
 
 ## Step 32: Create the compliance baseline in Security and Compliance Center

@@ -14,7 +14,7 @@ Read these documents in order to understand, build and run HPE Morpheus VM Essen
 
 ## Reading order
 
-1. [Run HPE Morpheus VM Essentials on IBM Cloud VPC bare metal](../README.md): the design in brief, the services it uses and a glossary.
+1. [Run HPE Morpheus VM Essentials on IBM Cloud VPC bare metal](../README.md): what the project is and where to start.
 2. [Getting started](getting-started.md): prerequisites and the smallest path to a running cluster.
 3. [Review Morpheus VM Essentials architecture on IBM Cloud](architecture.md): hosts, five network planes, storage, security boundaries and who is responsible for what.
 4. [Design VM networks for HVM on IBM Cloud VPC bare metal](network.md): which VM networks HVM can build and which VPC rules limit them.

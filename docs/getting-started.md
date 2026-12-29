@@ -12,7 +12,7 @@ By the end of this tutorial you will have:
 
 This tutorial creates no billable resource. The [build guide](build.md) does, from step 1.
 
-The result of the full build is a two-node HPE Morpheus VM Essentials (VME) cluster on IBM Cloud VPC Bare Metal with shared NFS storage. It is a KVM hypervisor cluster inside your VPC, reachable over your existing Transit Gateway (TGW) and VPN. The configuration is for a lab or proof of concept only. The hardware combination is not on HPE's Compatibility List (HCL), so it is not an HPE-supported configuration. It was built and tested in a lab. That is the author's finding, not a statement of HPE policy. The configuration runs cleanly for demonstrations, evaluation, customer-facing proofs of concept and internal validation, and it does not host a customer's real workloads. The [README](../README.md) gives the reasons for the design, and [architecture](architecture.md) gives its details.
+The result of the full build is a two-node HPE Morpheus VM Essentials (VME) cluster on IBM Cloud VPC Bare Metal with shared NFS storage. It is a KVM hypervisor cluster inside your VPC, reachable over your existing Transit Gateway (TGW) and VPN. The configuration is for a lab or proof of concept only. The hardware combination is not on HPE's Compatibility List (HCL), so it is not an HPE-supported configuration. It was built and tested in a lab. That is the author's finding, not a statement of HPE policy. The configuration runs cleanly for demonstrations, evaluation, customer-facing proofs of concept and internal validation, and it does not host a customer's real workloads. [Architecture](architecture.md) gives the reasons for the design and its details.
 
 ![What to have ready before you start the VME build. Flow: IBM Cloud API key to Operator workstation (in .env); Operator workstation to Transit gateway tgw-de (4 VPN); Transit gateway tgw-de to VME Manager; VME Manager to HVM host; HVM host to HVM host; HVM host to NFS share. Numbered items: 1, Operator workstation with the .env file, the VME ISO and the tools; 2, IBM Cloud API key in IBMCLOUD_API_KEY; 3, Existing resources: resource group, transit gateway tgw-de, VPC SSH key vme-key; 4, VPN or Direct Link that ends on the transit gateway.](../images/getting-started.drawio.svg)
 
@@ -30,7 +30,7 @@ Key to the diagram:
 - You can use IBM Cloud VPC: VPCs, subnets, security groups, public gateways, transit gateways and VPC bare metal.
 - You can use a Linux shell: bash, ssh, scp and environment variables. You can troubleshoot cloud-init, netplan and systemd-networkd. KVM and libvirt knowledge helps, and Morpheus hides most of it. If KVM is new to you, allow an extra day for the host operating system configuration in step 17 of [part 2b of the build guide](build-2b-hosts-and-host-setup.md).
 - No Morpheus or VME knowledge is assumed. [Glossary](glossary.md) defines the terms as they appear.
-- You use bash or zsh on macOS or Linux. The scripts are not tested in native Windows PowerShell. Use WSL2 on Windows.
+- You use bash on macOS or Linux. In zsh, the `read -s -p` command of step 7 fails, so work in a bash shell. The scripts are not tested in native Windows PowerShell. Use WSL2 on Windows.
 - You have a VPN or DirectLink that ends on the Transit Gateway `tgw-de`. The bare metal hosts have no public IPs by default, so without the VPN you cannot connect to them with ssh.
 - You have the time and money for the full build.
 
@@ -38,7 +38,7 @@ Key to the diagram:
 |---|---|
 | Focused work to a one-VM smoke test | ~1 day (6-8 hours attended, plus 2-3 hours of unattended bare metal provisioning) |
 | Daily IBM Cloud cost while running | ~$260-$300/day with the default 2-node cluster |
-| Monthly run rate | **~$8,000-$9,100/month** (see "Estimated monthly cost" in the [README](../README.md)) |
+| Monthly run rate | **~$8,000-$9,100/month** |
 | Teardown | Your responsibility; see "Next steps" |
 
 Table 1. Time and cost of the build.
@@ -47,12 +47,12 @@ The bare metal hosts alone cost about $3,500 to $4,100 a month each, depending o
 
 ## Terms used in this tutorial
 
-- **HVM host:** a bare metal server that runs the KVM hypervisor. The build provisions two. HVM is HPE's name for the hypervisor runtime: KVM, QEMU, libvirt and HPE's cluster agent.
+- **HVM host:** a bare metal server that runs the KVM hypervisor. The build provisions two. The design pages call the number of hosts `HVM_NODES`, and the variable that sets it is `VME_BM_COUNT`. HVM is HPE's name for the hypervisor runtime: KVM, QEMU, libvirt and HPE's cluster agent.
 - **VME Manager:** a separate appliance VM that runs the Morpheus management UI, RBAC, the provisioning catalog and lifecycle orchestration. It runs on the first HVM host. You set its host name (`VME_MGR_HOSTNAME`), management IP (`VME_MGR_IP`) and admin password during the install. Every page here calls it the Morpheus UI.
 - **TGW (Transit Gateway):** the IBM Cloud router that connects VPCs. The new VPC attaches to your existing one so that your VPN reaches the VPC on `10.10.0.0/16`.
 - **Resource group:** the IBM Cloud account folder that holds every resource of the build. The default name is `vme-lab-rg`.
 - **VPC SSH key:** a public key registered in VPC. The build puts it on the bare metal hosts. The private half stays on your workstation.
-- **`.env` file:** a file at the repository root that holds the build's variables. The scripts read it.
+- **`.env` file:** a file next to your `scripts` folder that holds the build's variables. You load it into the shell, and the scripts read the variables from there.
 - **`VME_OPERATOR_CIDR`:** the address range that the management security group lets ssh through from. You set it to your workstation's public IP as a `/32`.
 - **HCL:** HPE's Compatibility List of supported hardware.
 
@@ -62,7 +62,7 @@ The build installs VME from an ISO of about 7 GB. HPE publishes it in the Softwa
 
 Sign in at `https://myenterpriselicense.hpe.com`, open **Software Center**, then **HPE Morpheus VM Essentials**, and download the ISO. Save it where you can give its absolute path to `VME_ISO_PATH` in step 6.
 
-The ISO file is on your workstation. The build also needs a TLS certificate and key for the Manager. Generate them later, in step 24 of [part 3 of the build guide](build-3-install-and-cluster.md). A self-signed certificate is enough for a lab. They are stored in `artifacts/certs/`, which git ignores.
+The ISO file is on your workstation. The build also needs a TLS certificate and key for the Manager. Generate them later, in step 24 of [part 3 of the build guide](build-3-install-and-cluster.md). A self-signed certificate is enough for a lab. Part 3 stores them in `~/vme-artifacts/certs/`. The key is a secret, so keep it out of version control.
 
 ## Step 2: Install the workstation tools
 
@@ -71,7 +71,7 @@ The scripts call the IBM Cloud CLI and parse its JSON output with `jq`. Install 
 | Tool | Version and notes |
 |---|---|
 | `ibmcloud` CLI | Current 2.x. Installer: `https://cloud.ibm.com/docs/cli` |
-| `ibmcloud` plugins | `is` (VPC infrastructure), `tg` (transit gateway), `kp` (Key Protect), `cos` (Object Storage), `scc` (compliance) |
+| `ibmcloud` plugins | `is` (VPC infrastructure), `tg` (transit gateway), `kp` (Key Protect), `cos` (Object Storage), `scc` (compliance), `cloud-dns-services` (DNS Services), `atracker` (Activity Tracker routing), `metrics-router` (platform metrics) |
 | `jq` | 1.6 or later |
 | `curl` | any recent version |
 | `ssh` and `scp` | the OpenSSH client |
@@ -83,7 +83,7 @@ Install each plugin with the CLI:
 ibmcloud plugin install is
 ```
 
-Repeat the command for `tg`, `kp`, `cos` and `scc`. Run `ibmcloud plugin list` and check that all five plugins appear.
+Repeat the command for `tg`, `kp`, `cos` and `scc`. The build pages also run `ibmcloud dns`, `ibmcloud atracker` and `ibmcloud metrics-router`, so the `cloud-dns-services`, `atracker` and `metrics-router` plugins are needed too. Run `ibmcloud plugin list` and check that all eight plugins appear.
 
 ## Step 3: Check your account access and create an API key
 
@@ -127,10 +127,9 @@ The command prints your public IPv4 address. Write it as a `/32` in step 6. Neve
 
 ## Step 6: Create the `.env` file
 
-Every script reads its settings from `.env` at the repository root. Copy the template and edit it.
+The scripts read their settings from the shell. Keep the settings in a file named `.env`, next to your `scripts` folder, with one `export NAME="value"` line for each value in Table 2.
 
 ```bash
-cp .env.example .env
 $EDITOR .env
 ```
 
@@ -138,7 +137,8 @@ Fill in these required values. They have no default.
 
 | Variable | What it is | Where it comes from |
 |---|---|---|
-| `IBMCLOUD_API_KEY` | Account authentication | The key from step 3 |
+| `IBMCLOUD_API_KEY` | Account authentication for the `ibmcloud` CLI | The key from step 3 |
+| `IC_API_KEY` | The same key, under the name that the scripts read | The key from step 3 |
 | `VME_RG` | Resource group name | The group from step 4 |
 | `VME_REGION` | IBM Cloud region | `eu-de` for the default lab |
 | `VME_ZONE` | Zone in the region | `eu-de-2` for the default lab |
@@ -152,9 +152,11 @@ Table 2. Required `.env` values.
 
 Every other value, such as `VME_VPC_NAME`, `VME_VPC_CIDR`, the five subnet CIDRs, the bare metal profile, the VLANs, the share size, the observability plans and the SCC profile, has a default in the "Set the variables" section of [part 1 of the build guide](build-1-vpc-network-and-dns.md). Each override raises the chance that your build differs from the documented path, so override only for a reason.
 
+The `curl` commands in parts 3 and 4 of the build guide also read `VME_UI_ADMIN_USER`, the name of the Manager admin user that you create in step 24. Add it to `.env`. Most scripts use `admin` if it is not set. `register-nsx.sh`, `register-vcenter.sh` and the `curl` commands have no default.
+
 Every resource the build creates is named `${VME_PREFIX}-<role>`. With the default `VME_PREFIX="vme"` the names are `vme-vpc`, `vme-subnet-mgmt`, `vme-pgw`, `vme-bm-01`, `vme-mgr-01` and so on. Change `VME_PREFIX` if you share the resource group with other workloads.
 
-Git ignores `.env`. Run `git check-ignore -v .env` before you commit anything in a session where you edited the file. The command prints the `.gitignore` rule that matches `.env`. Then load the file before any `ibmcloud` or `scripts/*.sh` command:
+Never commit `.env`. If the folder is a git repository, add `.env` to `.gitignore` and run `git check-ignore -v .env` before you commit. The command prints the rule that matches `.env`. Then load the file before any `ibmcloud` or `scripts/*.sh` command:
 
 ```bash
 source .env
@@ -177,7 +179,7 @@ The full [build guide](build.md) includes observability, encryption, compliance 
 | Skip | What you lose |
 |---|---|
 | Steps 9, 10, 19 and 20 | IBM Cloud Logs and Monitoring and their agents on the hosts (no observability) |
-| Steps 11 and 12 | The Key Protect root key and the COS buckets (no encryption key for the datastore at rest, no COS-backed image library) |
+| Step 12 | The COS buckets (no COS-backed image library) |
 | Step 27 | Morpheus Storage Buckets backed by COS (you cannot keep images in COS) |
 | Step 28, datastore mode | OS image ingestion through NFS staging. Use URL mode instead, which needs no COS |
 | Step 30 | External vSphere and NSX-T registration (no VMware migration path on this Manager) |
@@ -196,6 +198,7 @@ The smoke test needs these steps, in this order:
 | 5 and 6 | Create the security groups and the public gateway |
 | 7 | Attach the VPC to your TGW |
 | 8 | Create the private DNS zone and the host A-records |
+| 11 | Create the Key Protect root key that encrypts the share |
 | 13 | Create the NFS share that backs the shared datastore |
 | 14 and 15 | Provision the two bare metal hosts with five VNICs each, and set the management security group |
 | 16 | Set up your operator SSH path to the hosts |
@@ -229,7 +232,7 @@ If you stop before the build, nothing needs clean-up. After a build, remove ever
 | Path | When |
 |---|---|
 | "Clean up" in [part 4 of the build guide](build-4-finish-remove-and-repair.md) | Orderly removal of every resource that the build provisioned |
-| `ibmcloud resource group-delete --force vme-lab-rg` | Fast, but it does not always succeed if the VPC has lingering attachments. Finish what it cannot remove with the targeted commands in the Teardown section |
+| `ibmcloud resource group-delete vme-lab-rg --force` | Only after the clean-up above has emptied the group. IBM Cloud deletes a resource group only when it holds no resources, and `--force` only skips the confirmation prompt |
 
 These resources keep billing after a careless teardown. The prices are approximate IBM Cloud list price estimates, before any discount. Check the current price in the IBM Cloud catalog.
 
@@ -251,7 +254,7 @@ Other pages by task:
 | Task | Where |
 |---|---|
 | Understand the design before building | [architecture.md](architecture.md) |
-| Decide whether VME on VPC is the right pattern | [README](../README.md) and the Summary in [migration-dr-backup.md](migration-dr-backup.md) |
+| Decide whether VME on VPC is the right pattern | The Summary in [migration-dr-backup.md](migration-dr-backup.md) |
 | Execute the build | [build.md](build.md) |
 | Provision a VM after the cluster is up | `scripts/provision-vm.sh` |
 | Pull an OS image into the VME library | `scripts/register-image.sh` |
@@ -263,8 +266,7 @@ Other pages by task:
 | Migrate a VM from vSphere (license-gated; read the blocker first) | [migrate.md](migrate.md) |
 | Compare vSphere, NSX and OpenShift Virtualization | [platform-network-comparison.md](platform-network-comparison.md) |
 | Terminology | [glossary.md](glossary.md) |
-| Architecture diagrams | `diagrams/` (draw.io source and exported SVGs) |
-| Reference architecture (region-agnostic blueprint) | `RA/` |
+| Architecture diagrams | `images/` (SVG files that open in draw.io) |
 
 ## Where these come from
 

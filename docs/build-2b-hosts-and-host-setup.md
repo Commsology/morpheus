@@ -404,7 +404,7 @@ The `mount` line shows `sec=sys`. `df` shows the share, and each host sees the t
 
 ## Step 19: Install the IBM Cloud Logs agent
 
-The agent is a Fluent Bit collector. It reads the systemd journal and syslog and posts to the private Logs endpoint. The hosts have no public egress by design, so fetch the installer once on the workstation, pin its SHA-256 and copy it to the hosts.
+The agent is a Fluent Bit collector. It reads the systemd journal and syslog and posts to the private Logs endpoint. The hosts have no public egress by design, so fetch the installer once on the workstation, pin its SHA-256 and copy it to the hosts. On 28 December 2026 the host name `logs-router.cloud.ibm.com` in the download command did not resolve in public DNS, so check the current installer location in IBM Cloud Logs documentation. Steps 19 and 20 can be skipped for a smoke test.
 
 ```bash
 # 19a — On the operator workstation: fetch and pin the installer once.

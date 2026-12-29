@@ -26,7 +26,7 @@ By the end of this tutorial you will have:
 ## Before you begin
 
 - You have read [Getting started](getting-started.md) and set up the `.env` file it describes.
-- You work from an operator workstation that has the `ibmcloud` CLI with the `is` (VPC infrastructure) and `tg` (transit gateway) plugins, `jq`, `ssh`, `scp` and `curl`. The `cloud-monitoring` and `scc` plugins are installed in steps 10 and 32.
+- You work from an operator workstation that has the `ibmcloud` CLI with the plugins that [Getting started](getting-started.md) lists in step 2, `jq`, `ssh`, `scp` and `curl`. The `cloud-monitoring` and `scc` plugins are installed in steps 10 and 32.
 - The CLI is signed in to the target account. The resource group is `vme-lab-rg`, the region is `eu-de` and the zone is `eu-de-2`.
 - Download the scripts that the steps run from this page (`create-cos.sh`, `create-hvm-cluster.sh`, `register-datastore.sh`, `healthcheck.sh`, `register-storage-bucket.sh`, `create-vm-network.sh`, `provision-vm.sh`, `register-image.sh`, `register-nsx.sh`, `register-vcenter.sh`, plus `nsx.env.example` and `vcenter.env.example`) into a `scripts` folder next to your `.env` file. All of them are in one file, [scripts.tar.gz](../../scripts.tar.gz): unpack it next to your `.env` file and it makes the `scripts` folder. Each step names the script that it needs.
 - The VME ISO is downloaded from the HPE Software Center to the workstation (version 8.1.2, 7 GB).
@@ -35,7 +35,7 @@ By the end of this tutorial you will have:
 - Variables in `${UPPER_SNAKE_CASE}` are replaced by the values in the variable block before each command runs. The commands change only what they name. A step that fails part way is cleaned up before it is run again, because the steps are not repeatable unless the step says so.
 - [Architecture](architecture.md) explains why the design looks like this.
 
-The default lab costs about $8,000 to $9,100 a month. That is an approximate IBM Cloud list price estimate, before any discount. The README lists each service and its price. Check the current price in the IBM Cloud catalog.
+The default lab costs about $8,000 to $9,100 a month. That is an approximate IBM Cloud list price estimate, before any discount. Check the current price in the IBM Cloud catalog.
 
 ## Terms used in this tutorial
 

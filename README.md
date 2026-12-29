@@ -6,7 +6,7 @@ This is not an HPE product or an IBM product. It is not supported by HPE or by I
 
 ## Status
 
-The build was run end to end in one lab, in the `eu-de` region, as a proof of concept. The migration step from VMware was not run to completion, because the default `core` licence tier blocks it. The pages say what was tested and what was not. The scripts are the ones the guide uses. They have not been through a formal test suite.
+The build was run end to end in one lab, in the `eu-de` region, as a proof of concept, up to early June 2026. The pages were rewritten in December 2026 without running the commands again. The migration step from VMware was not run to completion, because the default `core` licence tier blocks it. The pages say what was tested and what was not. The scripts are the ones the guide uses. They have not been through a formal test suite.
 
 ## What is here
 
@@ -17,7 +17,7 @@ The build was run end to end in one lab, in the `eu-de` region, as a proof of co
 ## Requirements
 
 - An IBM Cloud account that can create VPC bare metal servers, a File Storage for VPC share, Object Storage and Key Protect.
-- The IBM Cloud CLI with the `is`, `tg`, `kp`, `cos` and `scc` plug-ins, plus `bash`, `curl` and `jq` on the machine you run the scripts from.
+- The IBM Cloud CLI with the `is`, `tg`, `kp`, `cos`, `scc`, `cloud-dns-services`, `atracker` and `metrics-router` plug-ins, plus `bash`, `curl` and `jq` on the machine you run the scripts from.
 - A VME licence and the VME installer from HPE. The trial licence covers 6 sockets.
 
 ## Use

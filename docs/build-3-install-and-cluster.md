@@ -216,7 +216,7 @@ ssh -i ~/.ssh/vme_ed25519 root@${VME_BM01_MGMT_IP} "
 The Ubuntu images on IBM Cloud have no `AcceptEnv` line in `sshd_config`, so `SendEnv` does not pass the password. Write a one-shot install script with mode 0600 on the host, run it, and delete it. The password shows in `ps` only during the install and is readable by anyone with concurrent root access on `vme-bm-01`. Change it in the Manager after the first sign-in.
 
 ```bash
-# Operator workstation — source .env (containing VME_MGR_ADMIN_PASS) and write a
+# Operator workstation — with VME_MGR_ADMIN_PASS set in the shell, source .env and write a
 # one-shot install script to vme-bm-01 with the password baked in. Script is
 # 0600, lives in /root, and is deleted immediately after the install completes.
 set -a; source .env; set +a
