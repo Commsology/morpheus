@@ -1,6 +1,5 @@
 # Check whether HPE Morpheus VME can migrate VMware VMs
 
-<!-- evidence: blocked reason="a migration needs a Manager with a licence tier that turns migrations on; the lab Manager had core" -->
 
 Check the licence tier, register a vCenter and probe the migration API of an HPE Morpheus VM Essentials Manager, and see what the default tier does.
 
@@ -52,7 +51,7 @@ Read the licence flags of the Manager.
 curl -sk -H "Authorization: Bearer ${TOKEN}" "https://${VME_MGR_IP}/api/license" | jq '.license | {productTier, features: {migrations: .features.migrations, discovery: .features.discovery}}'
 ```
 
-On the lab Manager the output showed `productTier` `core` with `migrations` false and `discovery` false. With either flag false, the migration API answers but the Manager never lists source VMs. `scripts/migrate-vm.sh` runs the same check and exits with code 2 when either flag is false. Check that both flags read `true` on your Manager before you plan a migration. <!-- ev: license-gate -->
+On the lab Manager the output showed `productTier` `core` with `migrations` false and `discovery` false. With either flag false, the migration API answers but the Manager never lists source VMs. `scripts/migrate-vm.sh` runs the same check and exits with code 2 when either flag is false. Check that both flags read `true` on your Manager before you plan a migration. 
 
 ## Step 2: Register the vCenter as a cloud
 
@@ -70,7 +69,7 @@ curl -sk -H "Authorization: Bearer ${TOKEN}" "https://${VME_MGR_IP}/api/zones?na
   | jq '.zones[0] | {id, name, status, inventoryLevel, statusMessage, stats: .stats.serverCounts}'
 ```
 
-On the lab Manager the deep sync finished in about 2 seconds. It read 4 ESXi hosts and 0 VMs, although the vCenter held 19 VMs. Check `status` is `ok`, `inventoryLevel` is `basic` or `full`, and the VM count in `stats.serverCounts` is the number of VMs in your vCenter. A VM count of 0 with a correct vCenter means the Manager does not ingest VMs, which is what the `core` tier does. <!-- ev: license-gate -->
+On the lab Manager the deep sync finished in about 2 seconds. It read 4 ESXi hosts and 0 VMs, although the vCenter held 19 VMs. Check `status` is `ok`, `inventoryLevel` is `basic` or `full`, and the VM count in `stats.serverCounts` is the number of VMs in your vCenter. A VM count of 0 with a correct vCenter means the Manager does not ingest VMs, which is what the `core` tier does. 
 
 ## Step 3: Probe the migration API
 
@@ -80,9 +79,9 @@ The migration API is not documented on `apidocs.morpheusdata.com`. Probe it read
 scripts/probe-migration-api.sh
 ```
 
-The probe sends `GET` to candidate paths and prints the HTTP status of each. On the lab Manager `GET /api/migrations` and `GET /api/migrations/{id}` answered `200`, and the paths `/api/migration-plans`, `/api/migrate` and `/api/server-migrations` answered `404`. The first run writes `scripts/migration-api-notes.md` with the Manager build, the date and the raw output. <!-- ev: api-probe -->
+The probe sends `GET` to candidate paths and prints the HTTP status of each. On the lab Manager `GET /api/migrations` and `GET /api/migrations/{id}` answered `200`, and the paths `/api/migration-plans`, `/api/migrate` and `/api/server-migrations` answered `404`. The first run writes `scripts/migration-api-notes.md` with the Manager build, the date and the raw output. 
 
-`POST /api/migrations` with `sourceCloud.id`, `targetCloud.id` and `targetPool.id` created a migration plan whose `servers`, `networks` and `datastores` lists were empty. A plan with an empty `servers` list cannot hold a VM. The shape of a `servers[]` entry was not captured, because the Manager had no VMs to select. <!-- ev: api-schema -->
+`POST /api/migrations` with `sourceCloud.id`, `targetCloud.id` and `targetPool.id` created a migration plan whose `servers`, `networks` and `datastores` lists were empty. A plan with an empty `servers` list cannot hold a VM. The shape of a `servers[]` entry was not captured, because the Manager had no VMs to select. 
 
 ## Check these on a Manager with a migration tier
 
